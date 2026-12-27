@@ -1,10 +1,6 @@
 # Python
 __pycache__/
 *.py[cod]
-*.pyc
-*.pyo
-*.pyd
-.Python
 *.so
 *.egg
 *.egg-info/
@@ -12,37 +8,77 @@ dist/
 build/
 wheels/
 
-# Virtual Environment
+# Virtual environments
 .venv/
 venv/
 ENV/
 env/
 
-# Secrets & Config
+# Credentials and secrets
 .env
+.env.*
 *.env
 secrets.toml
+!.env.example
 
-# Data Files (local only)
-data/raw/
-data/processed/
+# Private and generated data
+/data/*
+
+# Allow bundled synthetic sample datasets
+!/data/sample_datasets/
+/data/sample_datasets/*
+!/data/sample_datasets/*.csv
+
+# Private documents and archives
 *.pdf
 *.pkl
-*.json
+*.zip
 
-# Documentation (optional - keep if you want)
+# Model caches
+.cache/
+.cache_huggingface/
+*.safetensors
+*.onnx
+*.pt
+*.pth
+
+# Backup files
+*.bak
+*.before_*.py
+*.before_*.toml
+*.before_*.lock
+environment_before_*.txt
+.file_security_backup/
+
+# Legacy source files
+*_legacy.py
+
+# Local development files
+AGENTS.md
 complete_guide.MD
 HIMANSHU*.md
+start_working.ipynb
+.ipynb_checkpoints/
 
-# IDE
+# Testing artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# IDE configuration
 .vscode/
 .idea/
 *.swp
 *.swo
 
-# OS
+# Operating system
 .DS_Store
 Thumbs.db
 
 # Logs
 *.log
+logs/
+# Local testing notebook
+/tests/test_pinecone.ipynb
