@@ -136,15 +136,15 @@ metric_cards(
         },
         {
             "label": "Forecasting project",
-            "value": "Univariate and Multivariate",
+            "value": "E2E Pipeline",
         },
         {
             "label": "BI dashboards",
             "value": "80+ Quicksight",
         },
         {
-            "label": "Current domain",
-            "value": "Time Series Forecasting",
+            "label": "Domain Specialization",
+            "value": "Supply Chain",
         },
     ],
     columns=4,
@@ -949,29 +949,6 @@ with education_tab:
         "Academic background and continuous learning.",
     )
 
-    with st.container(border=True):
-
-        st.markdown(
-            "### MBA — Business Analytics"
-        )
-
-        st.markdown("**NMIMS**")
-
-        st.markdown(":blue[Currently pursuing]")
-
-        st.markdown(
-            "Developing business, management and "
-            "analytical knowledge alongside my "
-            "professional data science experience."
-        )
-
-        render_tags(
-            [
-                "Business Analytics",
-                "Management",
-                "Business Decision-Making",
-            ]
-        )
 
     with st.container(border=True):
 
