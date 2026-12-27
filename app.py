@@ -1,132 +1,180 @@
+
+"""
+Ask Himanshu — Interactive Data Science Portfolio.
+
+Main application entry point.
+
+Responsibilities:
+- Application configuration
+- Theme initialization
+- Session initialization
+- Multipage navigation
+- Shared sidebar and footer
+"""
+
+# Import PyTorch before other scientific libraries.
+import torch
+
+import logging
+
 import streamlit as st
-from src.rag_pipeline import RAGPipeline
-import time
 
-# Page config
+from src.ui.theme import (
+    APP_NAME,
+    apply_theme,
+)
+
+from src.ui.session import (
+    initialize_session_state,
+)
+
+from src.ui.components import (
+    render_sidebar_brand,
+    render_sidebar_footer,
+    render_footer,
+)
+
+
+# ==========================================================
+# APPLICATION CONFIGURATION
+# ==========================================================
+
 st.set_page_config(
-    page_title="Ask Himanshu - AI Assistant",
-    page_icon="🤖",
-    layout="centered"
+    page_title=APP_NAME,
+    page_icon="🧠",
+    layout="wide",
+    initial_sidebar_state="expanded",
+    menu_items={
+        "About": (
+            "Ask Himanshu — An interactive portfolio "
+            "showcasing Data Science, Artificial "
+            "Intelligence and Forecasting."
+        ),
+    },
 )
 
-# Custom CSS
-st.markdown("""
-<style>
-    .main-header {
-        text-align: center;
-        color: #1E88E5;
-        font-size: 2.5em;
-        font-weight: bold;
-        margin-bottom: 0.5em;
-    }
-    .sub-header {
-        text-align: center;
-        color: #666;
-        margin-bottom: 2em;
-    }
-    .source-box {
-        background-color: #f0f2f6;
-        padding: 10px;
-        border-radius: 5px;
-        margin-top: 10px;
-    }
-</style>
-""", unsafe_allow_html=True)
 
-# Initialize RAG pipeline (cached)
-@st.cache_resource
-def load_pipeline():
-    return RAGPipeline()
+logger = logging.getLogger(__name__)
 
-# Header
-st.markdown('<p class="main-header">🤖 Ask Himanshu</p>', unsafe_allow_html=True)
-st.markdown(
-    '<p class="sub-header">Your AI Assistant for Learning About Himanshu Ramteke</p>',
-    unsafe_allow_html=True
+
+# ==========================================================
+# APPLICATION INITIALIZATION
+# ==========================================================
+
+apply_theme()
+
+initialize_session_state()
+
+
+# ==========================================================
+# PAGE DEFINITIONS
+# ==========================================================
+
+home_page = st.Page(
+    "pages/home.py",
+    title="Home",
+    icon=":material/home:",
+    default=True,
 )
 
-# Sidebar
-with st.sidebar:
-    st.header("About")
-    st.info("""
-    This AI assistant can answer questions about:
-    
-    - 📄 Professional experience
-    - 🎓 Education & certifications
-    - 🚀 Projects & publications
-    - 💻 Technical skills
-    - 🏆 Achievements
-    
-    **Privacy Note:** Personal contact information is protected.
-    For inquiries, please use email: hsramteke21@gmail.com
-    """)
-    
-    st.header("Sample Questions")
-    st.code("""
-    - What is Himanshu's experience?
-    - Tell me about the forecasting project
-    - What technologies does he know?
-    - What are his research publications?
-    - Where did he study?
-    """)
-    
-    st.header("Technology Stack")
-    st.text("🧠 LLM: Llama-3.1-8B (Groq)\n📚 Vector DB: Qdrant\n🔍 RAG: LangChain\n🎨 Frontend: Streamlit")
-
-# Initialize chat history
-if "messages" not in st.session_state:
-    st.session_state.messages = []
-
-# Display chat history
-for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
-        st.markdown(message["content"])
-        if "sources" in message and message["sources"]:
-            with st.expander("📚 Sources"):
-                for src in message["sources"]:
-                    st.text(f"• {src['source']} (Page: {src['page']}, Relevance: {src['score']:.2f})")
-
-# Chat input
-if prompt := st.chat_input("Ask me anything about Himanshu..."):
-    # Display user message
-    st.chat_message("user").markdown(prompt)
-    st.session_state.messages.append({"role": "user", "content": prompt})
-    
-    # Generate response
-    with st.chat_message("assistant"):
-        with st.spinner("Thinking..."):
-            # Load pipeline
-            pipeline = load_pipeline()
-            
-            # Get answer
-            result = pipeline.answer_query(prompt)
-            
-            # Display answer
-            st.markdown(result['answer'])
-            
-            # Display sources if available
-            if result['sources']:
-                with st.expander("📚 Sources"):
-                    for src in result['sources']:
-                        st.text(f"• {src['source']} (Page: {src['page']}, Relevance: {src['score']:.2f})")
-    
-    # Save to history
-    st.session_state.messages.append({
-        "role": "assistant",
-        "content": result['answer'],
-        "sources": result['sources']
-    })
-
-# Footer
-st.markdown("---")
-st.markdown(
-    """
-    <p style='text-align: center; color: #666;'>
-        Built with ❤️ by Himanshu Ramteke | 
-        <a href='https://github.com/Himanshu-hub21' target='_blank'>GitHub</a> | 
-        <a href='https://www.linkedin.com/in/himanshuramtekehr21/' target='_blank'>LinkedIn</a>
-    </p>
-    """,
-    unsafe_allow_html=True
+portfolio_page = st.Page(
+    "pages/professional_portfolio.py",
+    title="Professional Portfolio",
+    icon=":material/work:",
+    url_path="portfolio",
 )
 
+assistant_page = st.Page(
+    "pages/ai_assistant.py",
+    title="AI Assistant",
+    icon=":material/smart_toy:",
+    url_path="assistant",
+)
+
+forecasting_page = st.Page(
+    "pages/forecasting_studio.py",
+    title="Forecasting Studio",
+    icon=":material/monitoring:",
+    url_path="forecasting",
+)
+
+model_arena_page = st.Page(
+    "pages/model_arena.py",
+    title="Model Arena",
+    icon=":material/emoji_events:",
+    url_path="model-arena",
+)
+
+time_series_page = st.Page(
+    "pages/time_series_lab.py",
+    title="Time Series Lab",
+    icon=":material/analytics:",
+    url_path="time-series",
+)
+
+knowledge_page = st.Page(
+    "pages/knowledge_hub.py",
+    title="Knowledge Hub",
+    icon=":material/menu_book:",
+    url_path="knowledge",
+)
+
+
+# ==========================================================
+# SIDEBAR AND NAVIGATION
+# ==========================================================
+
+render_sidebar_brand()
+
+
+navigation = st.navigation(
+    {
+        "Overview": [
+            home_page,
+            portfolio_page,
+        ],
+        "Artificial Intelligence": [
+            assistant_page,
+        ],
+        "Forecasting & Analytics": [
+            forecasting_page,
+            model_arena_page,
+            time_series_page,
+        ],
+        "Resources": [
+            knowledge_page,
+        ],
+    },
+    position="sidebar",
+    expanded=True,
+)
+
+
+render_sidebar_footer()
+
+
+# ==========================================================
+# PAGE EXECUTION
+# ==========================================================
+
+try:
+
+    navigation.run()
+
+except Exception:
+
+    logger.exception(
+        "Application page execution failed."
+    )
+
+    st.error(
+        "This page encountered an unexpected error. "
+        "Please try again or navigate to another page."
+    )
+
+    st.caption(
+        "Technical details are available in the server logs."
+    )
+
+
+render_footer()
