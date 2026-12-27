@@ -133,17 +133,17 @@ metric_cards(
     [
         {
             "label": "Professional experience",
-            "value": "2+ years",
+            "value": "3+ years",
         },
         {
             "label": "Forecasting models",
             "value": backend["available_models"],
         },
         {
-            "label": "Forecasting project scale",
-            "value": "80M+ rows",
+            "label": "Forecasting project",
+            "value": "E2E Pipeline",
             "help": (
-                "Historical logistics forecasting "
+                "Supply chain, logistics forecasting "
                 "project experience."
             ),
         },
