@@ -132,19 +132,19 @@ metric_cards(
     [
         {
             "label": "Professional experience",
-            "value": "2+ years",
+            "value": "3+ years",
         },
         {
-            "label": "Forecasting project scale",
-            "value": "80M+ rows",
+            "label": "Forecasting project",
+            "value": "Univariate and Multivariate",
         },
         {
             "label": "BI dashboards",
-            "value": "80+",
+            "value": "80+ Quicksight",
         },
         {
             "label": "Current domain",
-            "value": "Forecasting",
+            "value": "Time Series Forecasting",
         },
     ],
     columns=4,
@@ -580,7 +580,7 @@ with projects_tab:
         highlights=[
             {
                 "label": "Implemented models",
-                "value": "8",
+                "value": "10+",
             },
             {
                 "label": "Model categories",
